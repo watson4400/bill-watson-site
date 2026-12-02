@@ -1,0 +1,76 @@
+# Builds the site and puts it on GitHub Pages every time main changes.
+# Every run also saves site.zip, the same site packaged for any other web host.
+#
+# One-time setup in the repository: Settings > Pages > Source: "GitHub Actions".
+#
+# To package the site for a domain without deploying, run this workflow by hand
+# (Actions > Deploy site > Run workflow) and enter the address. The zip is attached to that run.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      site_url:
+        description: "Package for this address instead of deploying (for example https://your-domain.com). Leave empty to deploy to GitHub Pages."
+        required: false
+        default: ""
+
+# Each action is pinned to an exact commit, so a re-pointed tag cannot change what runs here.
+# .github/dependabot.yml proposes the updates.
+# Nothing is allowed by default; each job below asks for only what it needs.
+permissions: {}
+
+# One deploy at a time; a newer push waits for the running one to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read          # to look up the Pages address
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: lts/*
+      - name: Find the Pages address
+        id: pages
+        if: inputs.site_url == ''
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+      - name: Build and package
+        run: node scripts/package.mjs
+        env:
+          SITE_URL: ${{ inputs.site_url || steps.pages.outputs.base_url }}
+      - name: Save site.zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        continue-on-error: true   # the download is a convenience; it must never hold up a deploy
+        with:
+          path: release/site.zip
+          archive: false
+      - name: Hand the site to Pages
+        if: inputs.site_url == ''
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    if: inputs.site_url == ''
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

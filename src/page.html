@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!--CSP-->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bill Watson</title>
+<meta name="description" content="Bill Watson, Director of Service Design Engineering at Spectrum Business.">
+<meta name="theme-color" content="#2c5c61">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bill Watson">
+<meta property="og:description" content="Director of Service Design Engineering at Spectrum Business.">
+<!--SHARE-->
+<script>document.documentElement.classList.add('js');</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23b3452b'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-weight='700' font-size='27' text-anchor='middle' fill='%23ddd6b3'%3EBW%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&amp;family=Shippori+Mincho+B1:wght@700&amp;display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Bill Watson","jobTitle":"Director of Service Design Engineering","worksFor":{"@type":"Organization","name":"Spectrum Business"},"knowsAbout":["Service design engineering","Carrier Ethernet","IP networking","Fiber network architecture","Solution costing","Capital planning","Sales engineering","Process design","Engineering leadership"],"sameAs":["https://www.linkedin.com/in/billwatson4400/"]}</script>
+<!--
+  HOW THIS PAGE IS BUILT
+  Content   Plain HTML in <main>: four sections (#top, #expertise, #about, #contact). Edit the words there.
+  Look      Tokens in :root below. The ink colours for each time of day are in PALETTE in the script (src/app.js).
+  Artwork   Drawn at load by the script into <canvas id="print">: SCENES places things (src/scenes.js),
+            ART and PROPS draw them (src/art.js, src/props.js). Change SEED for a different tree, ridge line
+            and grass. Nothing in the artwork is an image file.
+  Motion    Scroll position walks the camera through the scenes (APP). Reduced-motion is respected.
+  Build     build.mjs joins src/*.js into this file and writes dist/index.html. See README.md.
+  Safety    build.mjs writes a Content-Security-Policy that names every inline script and style block here by hash.
+            Use no style="" attributes and no on...="" handlers in this file: the policy refuses them.
+  Without JavaScript or WebGL the page is a short still print: the same words over a flat sky and ground.
+-->
+<style>
+:root {
+  /* One screen-print, walked from morning to night. Type sits in the sky, top left; the print fills the page behind it. */
+  --sky: #2c5c61;
+  --deep: #102a30;
+  --bone: #ddd6b3;
+  --sage: #9cb7ab;
+  --accent: #b3452b;
+  --display: "Shippori Mincho B1", "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --body: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --gutter: clamp(22px, 6vw, 88px);
+  --slip: 0;                 /* px the plates are out of register; the script ties it to scroll speed */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--sky); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--sky); color: var(--bone); font: 400 1.125rem/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: var(--accent); color: var(--bone); }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--bone); outline-offset: 5px; border-radius: 2px; }
+
+#print { position: fixed; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; }
+html.no-gl #print { display: none; }
+
+.masthead {
+  position: fixed; z-index: 3; inset: 0 0 auto 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: calc(env(safe-area-inset-top, 0px) + 16px) calc(env(safe-area-inset-right, 0px) + var(--gutter)) 8px calc(env(safe-area-inset-left, 0px) + var(--gutter));
+}
+.seal {                     /* a 36px stamp inside a 44px tap area */
+  position: relative; z-index: 0; display: grid; place-items: center; width: 44px; height: 44px; margin: -4px;
+  color: var(--bone); text-decoration: none; font: 700 0.875rem/1 var(--display); letter-spacing: 0.01em;
+}
+.seal::before { content: ""; position: absolute; z-index: -1; inset: 4px; border-radius: 3px; background: var(--accent); }
+.masthead nav { display: flex; gap: clamp(20px, 4vw, 44px); }
+.masthead nav a { position: relative; padding: 10px 0; text-decoration: none; font-weight: 500; }
+.masthead nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 9px; height: 1.5px; background: currentColor;
+  transform: scaleX(0); transform-origin: left; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+.masthead nav a:hover::after, .masthead nav a[aria-current]::after { transform: scaleX(1); }
+
+main { position: relative; z-index: 2; }
+main > section { height: calc(var(--vh, 1vh) * 170); }
+main > section:last-child { height: calc(var(--vh, 1vh) * 150); }
+.pin {
+  position: sticky; top: 0; height: calc(var(--vh, 1vh) * 100); pointer-events: none;
+  padding: calc(env(safe-area-inset-top, 0px) + clamp(68px, 11.5vh, 150px)) calc(env(safe-area-inset-right, 0px) + var(--gutter)) 0 calc(env(safe-area-inset-left, 0px) + var(--gutter));
+}
+/* --in and --out are set by the script as each scene arrives and leaves; without it both rest at "shown". */
+.block {
+  --fit: 1;                  /* the script lowers this when a block is too tall for the sky */
+  pointer-events: auto; width: fit-content; max-width: min(100%, 30rem);
+  clip-path: inset(-12% calc((1 - var(--in, 1)) * 112% - 6%) -30% -6%);
+  opacity: calc(1 - var(--out, 0));
+  transform: translate3d(0, calc(var(--out, 0) * -20px), 0);
+}
+
+h1, h2, p, ul { margin: 0; }
+h1 { font: 700 var(--name-size, clamp(3.4rem, 21vw, 11rem))/0.92 var(--display); letter-spacing: -0.012em; }
+h1 span { display: block; white-space: nowrap; }
+html.inked h1 { color: transparent; }   /* the script prints the name inside the artwork instead */
+h2 {
+  margin-bottom: 0.4em; font: 700 calc(min(clamp(2rem, 10.5vw, 5rem), var(--vh, 1vh) * 9.5) * var(--fit))/1 var(--display); letter-spacing: -0.01em; text-wrap: balance;
+  text-shadow: calc(var(--slip) * 1px) 0 0 var(--accent);
+}
+ul { list-style: none; padding: 0; }
+.list { display: grid; gap: 0; font-size: calc(min(clamp(1.0625rem, 0.75rem + 1.9vw, 1.875rem), var(--vh, 1vh) * 3.4) * var(--fit)); line-height: 1.3; }
+.list li { padding: calc(6px * var(--fit)) 0; }
+.list a { display: inline-block; margin: -5px 0; padding: 11px 0; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(100% - 9px) / 100% 1.5px no-repeat; transition: background-size 0.3s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.list a:hover, .list a:focus-visible { background-size: 100% 3.5px; }
+.about { max-width: 27rem; font-size: calc(min(clamp(1rem, 0.86rem + 0.7vw, 1.375rem), var(--vh, 1vh) * 2.7) * var(--fit)); line-height: 1.55; text-wrap: pretty; }
+
+@media (min-aspect-ratio: 1/1) {
+  .pin { padding-top: calc(env(safe-area-inset-top, 0px) + clamp(92px, 17vh, 200px)); }
+  .block { max-width: min(42vw, 34rem); }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 520px) {   /* a phone held sideways: little sky, so lists run in a line */
+  .pin { padding-top: calc(env(safe-area-inset-top, 0px) + 74px); }
+  .block { max-width: 70vw; }
+  h2 { font-size: calc(2rem * var(--fit)); margin-bottom: 0.15em; }
+  .list { display: flex; flex-wrap: wrap; gap: 0 1.75rem; font-size: calc(1.0625rem * var(--fit)); }
+  .list li { padding: calc(3px * var(--fit)) 0; }
+  .about { max-width: 56vw; font-size: calc(0.9375rem * var(--fit)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .masthead nav a::after, .list a { transition: none; }
+}
+@media (forced-colors: active) {
+  html.inked h1 { forced-color-adjust: none; }   /* the name is in the artwork; do not print it twice */
+}
+
+/* The still print: no JavaScript (html without .js) or no WebGL (html.no-gl). There is no walk to scroll through,
+   so the sections close up into one short page: words in the sky, the ground at the foot. */
+html:is(.no-gl, :not(.js)) .masthead { position: absolute; }
+html:is(.no-gl, :not(.js)) main > section { height: auto; }
+html:is(.no-gl, :not(.js)) main > section + section .pin { padding-top: clamp(56px, 10vh, 120px); }
+html:is(.no-gl, :not(.js)) .pin { position: static; height: auto; }
+html:is(.no-gl, :not(.js)) .block { clip-path: none; opacity: 1; transform: none; }
+html:is(.no-gl, :not(.js)) main::after { content: ""; display: block; height: 32vh; margin-top: clamp(72px, 14vh, 160px); background: var(--bone); }
+
+@media print {
+  html, body { background: #fff; color: #000; }
+  #print, .masthead, main::after { display: none !important; }
+  main > section, main > section:last-child { height: auto !important; break-inside: avoid; }
+  .pin { position: static; height: auto; padding: 0 0 1.75rem !important; }
+  .block { clip-path: none; opacity: 1; transform: none; max-width: 34rem; }
+  h1, html.inked h1 { color: #000; font-size: 3rem; }
+  h1 span { display: inline; }
+  h2 { font-size: 1.375rem; text-shadow: none; }
+  .list, .about { font-size: 1rem; }
+  .list li { padding: 2px 0; }
+  .list a { margin: 0; padding: 0; background: none; }
+  .list a::after { content: " · " attr(href); }
+}
+</style>
+</head>
+<body>
+<canvas id="print" aria-hidden="true"></canvas>
+
+<header class="masthead">
+  <a class="seal" href="#top" aria-label="BW, Bill Watson: back to the start">BW</a>
+  <nav aria-label="Sections">
+    <a href="#expertise">Expertise</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="top">
+    <div class="pin"><div class="block">
+      <h1><span>Bill</span> <span>Watson</span></h1>
+    </div></div>
+  </section>
+
+  <section id="expertise" aria-labelledby="expertise-title">
+    <div class="pin"><div class="block">
+      <h2 id="expertise-title">Expertise</h2>
+      <ul class="list">
+        <li>Service design for business networks</li>
+        <li>Carrier Ethernet, IP and fiber architecture</li>
+        <li>Solution costing and capital planning</li>
+        <li>Sales engineering partnership</li>
+        <li>Process design at scale</li>
+        <li>Leading and developing engineers</li>
+      </ul>
+    </div></div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="pin"><div class="block">
+      <h2 id="about-title">About</h2>
+      <p class="about">At Spectrum Business I lead service design engineering, a $3.2 billion-a-year operation for one of the country’s largest Tier 1 providers. My teams turn what a business needs from its network into a design that can be priced, built and delivered. The work sits where network architecture, cost and delivery meet.</p>
+    </div></div>
+  </section>
+
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="pin"><div class="block">
+      <h2 id="contact-title">Contact</h2>
+      <ul class="list">
+        <li><a href="https://www.linkedin.com/in/billwatson4400/" rel="me noopener">LinkedIn</a></li>
+      </ul>
+    </div></div>
+  </section>
+</main>
+
+<script>
+(() => {
+'use strict';
+/*__SCRIPT__*/
+})();
+</script>
+</body>
+</html>

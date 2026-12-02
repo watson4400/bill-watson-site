@@ -1,0 +1,11 @@
+# Keeps the pinned actions in the deploy workflow and the test browser up to date, one pull request a month.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
