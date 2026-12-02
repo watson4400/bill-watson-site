@@ -1,0 +1,20 @@
+{
+  "name": "bill-watson-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bill Watson's personal site: a screen-print landscape drawn in code, walked from morning to night.",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "build": "node build.mjs",
+    "package": "node scripts/package.mjs",
+    "test": "node test/verify.mjs",
+    "og": "node scripts/og.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

@@ -1,0 +1,6 @@
+# Built by `npm run build` and `npm run package`; never edited by hand
+dist/
+release/
+
+node_modules/
+.DS_Store

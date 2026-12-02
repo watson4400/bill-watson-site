@@ -1,0 +1,4 @@
+# Same line endings on every machine, so builds are identical
+* text=auto eol=lf
+*.jpg binary
+*.png binary
